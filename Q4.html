@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Q4 - Student Object</title>
+</head>
+<body>
+  <h2>Student Object Operations</h2>
+  <button onclick="studentOperations()">Run</button>
+  <p id="output"></p>
+
+  <script>
+    function studentOperations() {
+      let student = {
+        name: "Bhabuk Sethi",
+        age: 20,
+        grade: "B"
+      };
+
+      // Add new property
+      student.class = "BE ENC";
+
+      // Update grade
+      student.grade = "A";
+
+      let result = `
+        Name: ${student.name}<br>
+        Age: ${student.age}<br>
+        Grade: ${student.grade}<br>
+        Class: ${student.class}
+      `;
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+</body>
+</html>

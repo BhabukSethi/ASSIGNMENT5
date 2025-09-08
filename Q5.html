@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Q5 - Array Methods</title>
+</head>
+<body>
+  <h2>Array Method Operations</h2>
+  <button onclick="processNumbers()">Run Program</button>
+  <p id="output"></p>
+
+  <script>
+    function processNumbers() {
+      let arr = [1, 2, 3, 4, 5, 6];
+
+      let evenNumbers = arr.filter(num => num % 2 === 0);
+      let multiplied = evenNumbers.map(num => num * 2);
+      let sum = multiplied.reduce((acc, num) => acc + num, 0);
+
+      let result = `
+        Original Array: [${arr}]<br>
+        After Removing Odds: [${evenNumbers}]<br>
+        After Multiplying by 2: [${multiplied}]<br>
+        Sum: ${sum}
+      `;
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+</body>
+</html>

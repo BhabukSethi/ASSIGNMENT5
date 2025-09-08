@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Q2 - Array Operations</title>
+</head>
+<body>
+  <h2>Array Operations</h2>
+  <button onclick="processArray()">Run Program</button>
+  <p id="output"></p>
+
+  <script>
+    function processArray() {
+      let arr = [12, 45, 3, 67, 22]; 
+
+      let largest = Math.max(...arr);
+      let smallest = Math.min(...arr);
+      let asc = [...arr].sort((a,b) => a-b);
+      let desc = [...arr].sort((a,b) => b-a);
+
+      let result = `
+        Original Array: [${arr}]<br>
+        Largest: ${largest}<br>
+        Smallest: ${smallest}<br>
+        Ascending: [${asc}]<br>
+        Descending: [${desc}]
+      `;
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+</body>
+</html>

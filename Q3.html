@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Q3 - Form Validation</title>
+</head>
+<body>
+  <h2>Registration Form</h2>
+  <form onsubmit="return validateForm()">
+    Name: <input type="text" id="name"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    Age: <input type="number" id="age"><br><br>
+    <input type="submit" value="Submit">
+  </form>
+
+  <p id="error" style="color:red;"></p>
+
+  <script>
+    function validateForm() {
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let age = parseInt(document.getElementById("age").value);
+
+      let error = "";
+
+      if (name === "") {
+        error = "Name cannot be empty.";
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        error = "Invalid email format.";
+      } else if (isNaN(age) || age < 18 || age > 100) {
+        error = "Age must be a number between 18 and 100.";
+      }
+
+      if (error) {
+        document.getElementById("error").innerText = error;
+        return false;
+      } else {
+        alert("Form submitted successfully!");
+        return true;
+      }
+    }
+  </script>
+</body>
+</html>
